@@ -97,4 +97,11 @@ async function renderWeather(location) {
     main.append(mainCard, weekContainer);
 }
 
-export { renderWeather };
+function renderError(message) {
+    main.textContent = "";
+    const error = createDOM("h2", "message error");
+    error.textContent = message;
+    main.append(error);
+}
+
+export { renderWeather, renderError };

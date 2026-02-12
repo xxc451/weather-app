@@ -179,3 +179,12 @@ main {
   height: 40px;
   width: auto;
 }
+
+.message {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.error {
+  color: red;
+}
