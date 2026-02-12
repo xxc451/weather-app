@@ -55,6 +55,29 @@ async function createMainCard(data) {
     return mainCard;
 }
 
+async function createDayForcast(day) {
+    const card = createDOM("div", "week-card");
+    const date = createDOM("p", "date");
+    date.textContent = day.datetime;
+
+    const temp = createDOM("p", "temp sub-temp");
+    temp.textContent = day.temp;
+
+    const icon = createDOM("img", "icon");
+    const iconSrc = await import(`../icons/${day.icon}.svg`);
+    icon.setAttribute("src", iconSrc.default);
+    const minMaxContainer = createDOM("div", "min-max");
+    const min = createDOM("p", "temp min");
+    min.textContent = day.tempmin;
+    const max = createDOM("p", "temp max");
+    max.textContent = day.tempmax;
+
+    minMaxContainer.append(max, min);
+    card.append(date, temp, icon, minMaxContainer);
+
+    return card;
+}
+
 async function renderWeather(location) {
     main.textContent = "";
 
@@ -62,7 +85,16 @@ async function renderWeather(location) {
 
     const mainCard = await createMainCard(data);
 
-    main.append(mainCard);
+    const weekContainer = createDOM("div", "week-container");
+
+    data.days.forEach(async (element, index) => {
+        if (index !== 0) {
+            const card = await createDayForcast(element);
+            weekContainer.append(card);
+        }
+    });
+
+    main.append(mainCard, weekContainer);
 }
 
 export { renderWeather };
