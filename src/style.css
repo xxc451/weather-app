@@ -48,7 +48,7 @@ h1, h2, h3, h4, h5, h6 {
   --color-bg: #eeeeee;
   --color-border: #bbbbbb;
   --color-main-text: #2e2e2e;
-  --color-muted-text: #595959;
+  --color-muted-text: #6e6e6e;
   --border-radius: 5px;
 }
 
@@ -92,4 +92,59 @@ input {
 
 #search:hover {
   background-color: #6fcfd3;
+}
+
+.main-card {
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  gap: 8px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  background-color: white;
+}
+
+.address {
+  font-size: 2rem;
+}
+
+.temp-cond {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-temp {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.min-max {
+  display: flex;
+}
+
+.min {
+  color: var(--color-muted-text);
+}
+
+.temp::after {
+  content: "°C";
+}
+
+.max::after {
+  content: "°C /\00a0";;
+}
+
+.main-icon {
+  height: 80px;
+  width: auto;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 16px;
 }

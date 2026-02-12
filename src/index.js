@@ -1,3 +1,4 @@
+import { renderWeather } from "./modules/display.js";
 import "./style.css";
 
-console.log("Hello World");
+renderWeather("los angeles");
