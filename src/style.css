@@ -188,3 +188,23 @@ main {
 .error {
   color: red;
 }
+
+.loader {
+  width: 40px;
+  height: 40px;
+  margin: 40px auto 10px auto;
+  border: 4px solid #eee;
+  border-top: 4px solid #93e2e4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-message {
+  text-align: center;
+}

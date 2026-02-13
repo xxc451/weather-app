@@ -104,4 +104,20 @@ function renderError(message) {
     main.append(error);
 }
 
-export { renderWeather, renderError };
+function renderLoader() {
+    main.textContent = "";
+    const searchBar = document.querySelector(".search-bar");
+    const loaderContainer = createDOM("div", "loader-container");
+    const loader = createDOM("div", "loader");
+    const message = createDOM("h2", "loader-message");
+    message.textContent = "Fetching Data...";
+    loaderContainer.append(loader, message);
+    searchBar.after(loaderContainer);
+}
+
+function removeLoader() {
+    const loader = document.querySelector(".loader-container");
+    loader.remove();
+}
+
+export { renderWeather, renderError, renderLoader, removeLoader };
