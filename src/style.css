@@ -63,6 +63,30 @@ body {
   margin: 0 auto;
 }
 
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button {
+  font-size: 1.2rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0 8px;
+  color: var(--color-muted-text);
+}
+
+#c {
+  border-right: 1px solid var(--color-main-text);
+}
+
+.active {
+  font-weight: 600;
+  color: var(--color-main-text);
+}
+
 .app-container {
   display: flex;
   flex-direction: column;
@@ -132,14 +156,7 @@ main {
 
 .min {
   color: var(--color-muted-text);
-}
-
-.temp::after {
-  content: "°C";
-}
-
-.max::after {
-  content: "°C /\00a0";;
+  margin-left: 8px;
 }
 
 .main-icon {

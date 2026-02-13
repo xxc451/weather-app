@@ -4,6 +4,8 @@ import {
     renderLoader,
     removeLoader,
 } from "./modules/display.js";
+import { setCurrentData } from "./modules/state.js";
+import { fetchWeather } from "./modules/weatherAPI.js";
 import "./style.css";
 
 const form = document.querySelector("form");
@@ -15,7 +17,9 @@ form.addEventListener("submit", async (e) => {
     const location = input.value;
     form.reset();
     try {
-        await renderWeather(location);
+        const data = await fetchWeather(location);
+        setCurrentData(data);
+        await renderWeather(data);
     } catch (error) {
         renderError(error.message);
     } finally {
